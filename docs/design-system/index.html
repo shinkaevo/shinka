@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de diseño · SHINKA 2.0</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+@layer pages {
+  .sg-hero { background: var(--ink-950); color: #fff; padding: var(--sp-8) 0 var(--sp-7); position: relative; overflow: hidden; }
+  .sg-hero .brandmark { color: #fff; }
+  .sg-hero h1 { font-size: var(--fs-4xl); max-width: 14ch; margin-top: var(--sp-6); }
+  .sg-hero p { color: var(--ink-200); max-width: 52ch; margin-top: var(--sp-4); font-size: var(--fs-lg); }
+  .sg-hero .big-mark { position: absolute; right: -4rem; top: -2rem; width: min(34rem, 70vw); aspect-ratio: 1; color: var(--amber-500); opacity: 0.9;
+    background: currentColor; -webkit-mask: url("../../assets/img/shinka-mark.svg") center / contain no-repeat; mask: url("../../assets/img/shinka-mark.svg") center / contain no-repeat; }
+  .sg-top { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); position: relative; z-index: 1; }
+  .sg-hero > .wrap { position: relative; z-index: 1; }
+  .sg-sec { padding: var(--sp-7) 0; border-bottom: 1px solid var(--line); }
+  .sg-sec > .wrap > h2 { margin-bottom: var(--sp-2); }
+  .sg-sec > .wrap > p.lead { color: var(--text-2); max-width: 60ch; margin-bottom: var(--sp-5); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--sp-3); }
+  .sw { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+  .sw i { display: block; height: 3.5rem; }
+  .sw b { display: block; padding: var(--sp-2) var(--sp-3) 0; font-size: var(--fs-sm); }
+  .sw span { display: block; padding: 0 var(--sp-3) var(--sp-2); font: 0.78rem var(--font-mono); color: var(--text-muted); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+  .grid2 { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+  .scale > * { margin: 0 0 var(--sp-3); }
+  .plans { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .plan { display: grid; gap: var(--sp-3); align-content: start; }
+  .plan .price { font: 800 var(--fs-2xl) var(--font-display); }
+  .plan .price small { font: 500 var(--fs-sm) var(--font-body); color: var(--text-muted); }
+  .plan--hi { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .plan ul { padding-left: 1.1rem; color: var(--text-2); font-size: var(--fs-sm); display: grid; gap: var(--sp-1); }
+  .theme-btn { color: #fff; border-color: var(--ink-500); }
+}
+</style>
+</head>
+<body>
+<header class="sg-hero">
+  <div class="big-mark" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sg-top">
+      <span class="brandmark"><span class="brandmark__mark" role="img" aria-label="SHINKA"></span>SHINKA</span>
+      <button class="btn btn--sm btn--ghost theme-btn" id="theme" type="button">Cambiar tema</button>
+    </div>
+    <h1>Tinta sobre papel, ámbar donde importa.</h1>
+    <p>Sistema visual de SHINKA 2.0. El trabajo del negocio —clientes, pedidos, cobros— es lo que se ve; el ámbar solo marca la acción principal, el progreso y el plan actual.</p>
+  </div>
+</header>
+
+<main id="main">
+<section class="sg-sec"><div class="wrap">
+  <h2>Color</h2>
+  <p class="lead">Neutros fríos de tinta, un acento ámbar y colores de estado. Texto ≥ 4.5:1 y bordes de control ≥ 3:1. El ámbar nunca es texto sobre claro: sobre él va tinta.</p>
+  <div class="swatches" id="swatches"></div>
+</div></section>
+
+<section class="sg-sec"><div class="wrap">
+  <h2>Tipografía</h2>
+  <p class="lead">Bricolage Grotesque para títulos (carácter de trazo) y Hanken Grotesk para el texto (legible a tamaños pequeños). Escala de tercera menor.</p>
+  <div class="grid2">
+    <div class="scale">
+      <h1 style="font-size:var(--fs-3xl)">Ordena tu negocio</h1>
+      <h2>Clientes, pedidos y cobros</h2>
+      <h3>Lo que pasa hoy</h3>
+      <h4>Pedidos abiertos</h4>
+    </div>
+    <div class="stack">
+      <p>Cuerpo de texto a 16 px con interlineado 1,55 y un ancho de línea de hasta 66 caracteres, pensado para leer sin cansar.</p>
+      <p class="text-sm text-muted">Texto secundario a 14 px para ayudas y notas.</p>
+      <p><span class="num" style="text-align:left">US$ 1.240,50</span> · <code>customers_limit</code></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sg-sec"><div class="wrap">
+  <h2>Acciones y formularios</h2>
+  <p class="lead">Una acción principal por pantalla. Los botones dicen lo que hacen.</p>
+  <div class="row" style="margin-bottom:var(--sp-5)">
+    <button class="btn btn--primary" type="button">Guardar cambios</button>
+    <button class="btn btn--accent" type="button">Empezar gratis</button>
+    <button class="btn" type="button">Cancelar</button>
+    <button class="btn btn--ghost" type="button">Ver detalles</button>
+    <button class="btn btn--danger" type="button">Eliminar cliente</button>
+    <button class="btn btn--primary" type="button" aria-busy="true">Guardando</button>
+  </div>
+  <div class="grid2">
+    <form class="stack" onsubmit="return false" style="--stack:var(--sp-4)">
+      <div class="field"><label for="f1">Nombre del cliente</label><input class="input" id="f1" value="Estudio Marea"><span class="hint">Así aparecerá en tus pedidos.</span></div>
+      <div class="field"><label for="f2">Correo</label><input class="input" id="f2" aria-invalid="true" value="marea@ejemplo"><span class="error-text">Escribe un correo válido, como nombre@dominio.com.</span></div>
+      <div class="field"><label for="f3">Estado</label><select class="select" id="f3"><option>Nuevo</option><option>Contactado</option></select></div>
+      <label class="check"><input type="checkbox" checked> <span>Recordarme seguimiento en 3 días</span></label>
+      <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Avisos por correo</span></label>
+    </form>
+    <div class="stack">
+      <div class="alert alert--ok"><span class="alert__icon">●</span><div><div class="alert__title">Pedido creado</div>Ya puedes registrar el primer cobro.</div></div>
+      <div class="alert alert--warn"><span class="alert__icon">●</span><div><div class="alert__title">Tu prueba termina en 3 días</div>Elige un plan o pasa al plan Gratis.</div></div>
+      <div class="alert alert--err"><span class="alert__icon">●</span><div><div class="alert__title">No se pudo guardar</div>Tu plan permite hasta 15 clientes. Mejora el plan para añadir más.</div></div>
+      <div class="row"><span class="badge badge--ok">Pagado</span><span class="badge badge--warn">Pendiente</span><span class="badge badge--err">Vencido</span><span class="badge badge--info">Nuevo</span><span class="badge badge--plan badge--plain">FLOW</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sg-sec"><div class="wrap">
+  <h2>Datos</h2>
+  <p class="lead">Tablas densas pero legibles, cifras tabulares alineadas a la derecha, estados con texto además de color.</p>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th class="num">Total</th></tr></thead>
+    <tbody>
+      <tr><td>Diseño de logotipo</td><td>Estudio Marea</td><td><span class="badge badge--ok">Pagado</span></td><td class="num">US$ 320,00</td></tr>
+      <tr><td>Sesión de fotos</td><td>Casa Lumbre</td><td><span class="badge badge--warn">Pendiente</span></td><td class="num">US$ 150,00</td></tr>
+      <tr><td>Mantenimiento mensual</td><td>Taller Norte</td><td><span class="badge badge--err">Vencido</span></td><td class="num">US$ 80,00</td></tr>
+    </tbody></table></div>
+  <p class="text-sm text-muted" style="margin-top:var(--sp-2)">Datos de ejemplo.</p>
+  <div class="grid2" style="margin-top:var(--sp-6)">
+    <div class="panel"><h3 class="panel__title">Uso del plan</h3>
+      <div class="meter" style="--pct:70%"><div class="meter__row"><span>Clientes</span><span>28 de 40</span></div><div class="meter__bar"><div class="meter__fill"></div></div></div>
+      <div class="meter" style="--pct:92%;margin-top:var(--sp-4)" data-state="high"><div class="meter__row"><span>Créditos de IA</span><span>920 de 1.000</span></div><div class="meter__bar"><div class="meter__fill"></div></div></div></div>
+    <div class="empty"><span class="empty__title">Aún no hay pedidos</span><p>Crea el primero para seguir qué falta por entregar y por cobrar.</p><button class="btn btn--accent" type="button">Crear pedido</button></div>
+  </div>
+</div></section>
+
+<section class="sg-sec"><div class="wrap">
+  <h2>Planes</h2>
+  <p class="lead">El plan elegido lleva el ámbar. Los precios salen del catálogo.</p>
+  <div class="plans">
+    <div class="panel plan"><b>Gratis</b><div class="price">US$ 0</div><ul><li>1 persona</li><li>15 clientes</li></ul></div>
+    <div class="panel plan"><b>CORE</b><div class="price">US$ 4 <small>/mes</small></div><ul><li>2 personas</li><li>40 clientes</li></ul></div>
+    <div class="panel plan plan--hi"><span class="badge badge--plan badge--plain">Más elegido</span><b>FLOW</b><div class="price">US$ 8 <small>/mes</small></div><ul><li>5 personas</li><li>Reportes avanzados</li></ul></div>
+    <div class="panel plan"><b>NEXUS</b><div class="price">US$ 16 <small>/mes</small></div><ul><li>Sin tope de personas</li><li>Sin tope de clientes</li></ul></div>
+  </div>
+</div></section>
+</main>
+<script>
+const sw=[['Tinta 950','--ink-950'],['Tinta 900','--ink-900'],['Tinta 700','--ink-700'],['Tinta 500','--ink-500'],['Tinta 200','--ink-200'],['Tinta 50','--ink-50'],['Ámbar 500','--amber-500'],['Ámbar 300','--amber-300'],['Ámbar 700','--amber-700'],['Éxito','--green-600'],['Error','--red-600'],['Información','--blue-600']];
+const box=document.getElementById('swatches');
+for(const [n,v] of sw){const d=document.createElement('div');d.className='sw';const i=document.createElement('i');i.style.background='var('+v+')';const b=document.createElement('b');b.textContent=n;const s=document.createElement('span');s.textContent=getComputedStyle(document.documentElement).getPropertyValue(v).trim();d.append(i,b,s);box.append(d);}
+document.getElementById('theme').addEventListener('click',()=>{const r=document.documentElement;const dark=(r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';r.dataset.theme=dark?'light':'dark';});
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "SHINKA",
+  "short_name": "SHINKA",
+  "description": "Clientes, pedidos y cobros de tu negocio en un solo lugar.",
+  "lang": "es",
+  "start_url": "/shinka/app/",
+  "scope": "/shinka/",
+  "display": "standalone",
+  "background_color": "#0e1014",
+  "theme_color": "#0e1014",
+  "icons": [
+    {"src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
