@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguridad · SHINKA</title>
+<meta name="description" content="Cómo SHINKA separa los datos por empresa y por rol, protege el acceso con verificación en dos pasos y procesa los pagos con PayPal.">
+<link rel="canonical" href="https://shinkaevo.github.io/shinka/seguridad/">
+<meta name="theme-color" content="#0e1014">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SHINKA">
+<meta property="og:title" content="Seguridad · SHINKA">
+<meta property="og:description" content="Cómo SHINKA separa los datos por empresa y por rol, protege el acceso con verificación en dos pasos y procesa los pagos con PayPal.">
+<meta property="og:image" content="https://shinkaevo.github.io/shinka/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brandmark" href="../" aria-label="SHINKA, inicio"><span class="brandmark__mark" aria-hidden="true"></span>SHINKA</a>
+    <nav class="site-nav" id="menu" aria-label="Principal">
+      <a href="../#funciones">Funciones</a>
+      <a href="../precios/">Precios</a>
+      <a href="../seguridad/" aria-current="page">Seguridad</a>
+      <a href="../#preguntas">Preguntas</a>
+      <div class="nav-cta"><a class="btn btn--ghost" href="../app/#/login">Entrar</a><a class="btn btn--accent" href="../app/#/registro">Empezar gratis</a></div>
+    </nav>
+    <div class="site-header__cta">
+      <a class="btn btn--ghost btn--sm" href="../app/#/login">Entrar</a>
+      <a class="btn btn--accent btn--sm" href="../app/#/registro">Empezar gratis</a>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  </div>
+</header>
+<main id="contenido">
+<section class="page-hero"><div class="wrap"><h1>Tus datos, con reglas claras.</h1><p>Qué protege SHINKA, cómo y qué falta por confirmar. Sin promesas que no podamos cumplir.</p></div></section>
+<section class="section section--paper"><div class="wrap"><div class="prose">
+  <h2 style="margin-top:0">Separación por empresa y por rol</h2>
+  <p>Cada empresa solo ve sus propios datos. Esa separación, y los permisos de cada rol (propietario, administrador, gestor, personal y lector), se aplican en la base de datos mediante reglas de seguridad por fila. No dependen solo de lo que muestra la pantalla: aunque alguien manipulara la interfaz, la base rechaza lo que su rol no permite.</p>
+  <h2>Acceso y contraseñas</h2>
+  <p>El acceso lo gestiona el servicio de autenticación de Supabase. SHINKA no guarda tu contraseña en texto legible. Puedes recuperarla desde el correo de tu cuenta.</p>
+  <h2>Verificación en dos pasos</h2>
+  <p>Quien administra una empresa puede activar la verificación en dos pasos con una app de autenticación (TOTP). Una vez activada, la base de datos exige ese segundo paso para que propietarios y administradores accedan a los datos de la empresa.</p>
+  <h2>Pagos</h2>
+  <p>Los pagos los procesa PayPal. SHINKA no ve ni almacena los datos de tu tarjeta ni tus credenciales de PayPal. El acceso de pago solo cambia cuando PayPal confirma el estado de la suscripción, nunca por una orden enviada desde el navegador.</p>
+  <h2>Qué datos guardamos</h2>
+  <ul>
+    <li>Tu cuenta: correo y nombre.</li>
+    <li>Los datos del negocio que registras: clientes, prospectos, servicios, pedidos y cobros.</li>
+    <li>Un registro de actividad de tu empresa y el estado de tu suscripción.</li>
+  </ul>
+  <p>Proveedores que intervienen: Supabase (base de datos y autenticación), PayPal (pagos), GitHub Pages (alojamiento del sitio) y Google Fonts (tipografías del sitio). Los detalles están en la <a href="../legal/privacidad/">política de privacidad</a>.</p>
+  <h2>Copias de seguridad</h2>
+  <p>La frecuencia y retención de las copias de seguridad dependen del plan de Supabase contratado por el titular. <span class="ph">Pendiente de confirmar por el titular antes de publicar este apartado.</span></p>
+  <h2>Reportar una vulnerabilidad</h2>
+  <p data-needs-contact>El canal de contacto para reportes de seguridad lo definirá el titular del negocio. <span class="ph">Pendiente.</span></p>
+</div></div></section>
+<section class="final" aria-labelledby="final-t"><div class="wrap">
+  <h2 id="final-t">Empieza con tu primer cliente.</h2>
+  <p>Crea tu cuenta sin tarjeta y decide después si SHINKA es para tu negocio.</p>
+  <a class="btn btn--accent btn--lg" href="../app/#/registro">Empezar gratis</a>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brandmark" href="../" aria-label="SHINKA, inicio"><span class="brandmark__mark" aria-hidden="true"></span>SHINKA</a>
+    <nav aria-label="Pie de página">
+      <a href="../precios/">Precios</a><a href="../seguridad/">Seguridad</a>
+      <a href="../legal/terminos/">Términos</a><a href="../legal/privacidad/">Privacidad</a>
+      <a href="../legal/cookies/">Cookies</a><a href="../legal/reembolsos/">Reembolsos</a>
+    </nav>
+    <p data-contact hidden>Contacto: <a href="#">correo</a></p>
+    <p class="legal-note">© <span data-year>2026</span> SHINKA · Versión 2.0</p>
+  </div>
+</footer>
+<script type="module" src="../assets/js/site/main.js"></script>
+</body>
+</html>

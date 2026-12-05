@@ -1,0 +1,44 @@
+{
+  "_nota": "Fuente de contenido para el sitio público. Debe coincidir con la base (shinka_public_plans / plan_entitlements). Los precios mensuales de estos planes se activan en la puesta en marcha 2.0 (supabase/cutover). Hasta entonces la base muestra 3/5/10 USD.",
+  "catalog_version": "2026-12",
+  "currency": "USD",
+  "trial": { "days": 14, "plan_code": "flow", "card_required": false,
+    "text": "14 días con las funciones de FLOW, sin tarjeta. Al terminar pasas al plan Gratis o eliges un plan de pago." },
+  "annual_discount_months": 2,
+  "plans": [
+    { "code": "free", "name": "Gratis", "tagline": "Para empezar y ordenar lo básico.",
+      "monthly_usd": 0, "yearly_usd": 0,
+      "limits": { "users": 1, "customers": 15, "leads": 15, "services": 8, "orders": 25, "storage_mb": 100 },
+      "features": { "csv_import": false, "advanced_reports": false } },
+    { "code": "core", "name": "CORE", "tagline": "Orden: clientes, servicios y pedidos de un negocio pequeño.",
+      "monthly_usd": 4, "yearly_usd": 40,
+      "limits": { "users": 2, "customers": 40, "leads": null, "services": null, "orders": null, "storage_mb": 1024 },
+      "features": { "csv_import": true, "advanced_reports": false } },
+    { "code": "flow", "name": "FLOW", "tagline": "Ritmo: más personas y más clientes, con reportes avanzados.",
+      "monthly_usd": 8, "yearly_usd": 80, "highlight": true,
+      "limits": { "users": 5, "customers": 100, "leads": null, "services": null, "orders": null, "storage_mb": 5120 },
+      "features": { "csv_import": true, "advanced_reports": true } },
+    { "code": "nexus", "name": "NEXUS", "tagline": "Sin topes de personas ni de clientes para equipos que crecen.",
+      "monthly_usd": 16, "yearly_usd": 160,
+      "limits": { "users": null, "customers": null, "leads": null, "services": null, "orders": null, "storage_mb": 25600 },
+      "features": { "csv_import": true, "advanced_reports": true } }
+  ],
+  "ai_addons": [
+    { "code": "launch", "name": "IA Inicio", "monthly_usd": 1.49, "monthly_credits": 1000 },
+    { "code": "pro", "name": "IA Pro", "monthly_usd": 4.99, "monthly_credits": 5000 },
+    { "code": "business", "name": "IA Negocio", "monthly_usd": 9.99, "monthly_credits": 15000 }
+  ],
+  "ai_note": "SHINKA IA es un complemento aparte, no incluido en los planes. Los créditos se descuentan por uso (1 crédito ≈ 1.000 tokens), no se acumulan de un mes a otro y no existe uso ilimitado.",
+  "null_means": "sin tope",
+  "billing_terms": {
+    "processor": "PayPal",
+    "renewal": "Se renueva automáticamente cada mes o cada año hasta que canceles.",
+    "cancel": "Cancelas cuando quieras desde Facturación; conservas el acceso hasta el final del periodo ya pagado.",
+    "refunds": "Política de reembolsos pendiente de definir por el titular del negocio.",
+    "taxes": "Los precios no incluyen impuestos locales que puedan aplicar. Pendiente de revisión fiscal."
+  },
+  "not_available_yet": [
+    "Reservas y citas", "Cobro de depósitos", "Dominio propio", "Página pública de servicios",
+    "Automatizaciones", "Varias sedes", "Segmentos avanzados de clientes"
+  ]
+}

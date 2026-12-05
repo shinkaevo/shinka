@@ -1,0 +1,174 @@
+/* =====================================================================
+   SHINKA 2.0 · Tokens de diseño — «Tinta y ámbar»
+   ---------------------------------------------------------------------
+   Idea: SHINKA (進化, «evolución») nace de un trazo de pincel. La marca es
+   tinta sobre papel; el ámbar aparece solo donde algo pide atención o
+   avanza (acción principal, progreso, plan actual). Todo lo demás es
+   tinta fría y papel frío para que el trabajo —clientes, pedidos, cobros—
+   sea lo que se vea.
+
+   Reglas
+   · Contraste de texto ≥ 4.5:1 y de bordes de control ≥ 3:1 (verificado).
+   · El ámbar nunca es color de texto sobre claro; sobre él va tinta.
+   · Cada empresa puede sobreescribir --brand / --brand-contrast; el
+     frontend valida el hex y el contraste antes de aplicarlos.
+   · Orden de capas: reset < tokens < base < components < pages.
+   ===================================================================== */
+@layer reset, tokens, base, components, pages;
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Tinta (neutros fríos) */
+    --ink-950: #0e1014;
+    --ink-900: #14161b;
+    --ink-800: #1d2027;
+    --ink-700: #2b2f38;
+    --ink-600: #454b57;
+    --ink-500: #5a6170;
+    --ink-400: #7c8393;
+    --ink-300: #a3aaba;
+    --ink-200: #c9cdd6;
+    --ink-100: #e3e6eb;
+    --ink-50:  #eef0f4;
+
+    /* Ámbar (acento) */
+    --amber-100: #fdf0d5;
+    --amber-300: #f7c46b;
+    --amber-500: #f0a02b;
+    --amber-600: #d98a12;
+    --amber-700: #8a5200;
+
+    /* Semánticos */
+    --green-600: #14673f;
+    --green-100: #e3f4ea;
+    --red-600:   #b42318;
+    --red-100:   #fde8e6;
+    --blue-600:  #2457d6;
+    --blue-100:  #e4ecfd;
+
+    /* Tipografía */
+    --font-display: "Bricolage Grotesque", "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-body:    "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono:    ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+    /* Escala tipográfica (tercera menor, base 16) */
+    --fs-xs:   0.8125rem;                                   /* 13 */
+    --fs-sm:   0.875rem;                                    /* 14 */
+    --fs-md:   1rem;                                        /* 16 */
+    --fs-lg:   1.1875rem;                                   /* 19 */
+    --fs-xl:   clamp(1.3rem, 1.15rem + 0.6vw, 1.5rem);      /* 24 */
+    --fs-2xl:  clamp(1.6rem, 1.3rem + 1.1vw, 2rem);         /* 32 */
+    --fs-3xl:  clamp(2rem, 1.5rem + 2vw, 2.9rem);           /* 46 */
+    --fs-4xl:  clamp(2.5rem, 1.6rem + 3.6vw, 4.4rem);       /* 70 */
+    --lh-tight: 1.1;
+    --lh-snug:  1.25;
+    --lh-body:  1.55;
+    --measure:  66ch;
+
+    /* Espaciado (base 4) */
+    --sp-1: 0.25rem;  --sp-2: 0.5rem;   --sp-3: 0.75rem;  --sp-4: 1rem;
+    --sp-5: 1.5rem;   --sp-6: 2rem;     --sp-7: 3rem;     --sp-8: 4.5rem;
+    --sp-9: 6rem;
+
+    /* Radios: cada nivel de jerarquía tiene el suyo */
+    --r-xs: 4px;     /* chips, badges */
+    --r-sm: 8px;     /* controles */
+    --r-md: 12px;    /* paneles */
+    --r-lg: 20px;    /* hojas, diálogos */
+    --r-pill: 999px;
+
+    /* Capas y movimiento */
+    --z-nav: 20; --z-drawer: 40; --z-modal: 60; --z-toast: 80;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --dur-1: 120ms; --dur-2: 220ms; --dur-3: 420ms;
+
+    /* ---- Tema claro (por defecto) ---- */
+    --bg:            #f5f6f8;
+    --surface:       #ffffff;
+    --surface-2:     var(--ink-50);
+    --surface-inv:   var(--ink-900);
+    --text:          var(--ink-900);
+    --text-2:        var(--ink-600);
+    --text-muted:    var(--ink-500);
+    --text-inv:      #ffffff;
+    --line:          #dadde3;
+    --line-strong:   #8a91a0;      /* bordes de controles: ≥ 3:1 sobre blanco */
+    --focus:         #1f5eff;
+    --accent:        var(--amber-500);
+    --accent-hover:  var(--amber-600);
+    --accent-tint:   var(--amber-100);
+    --accent-ink:    var(--amber-700);   /* texto de acento permitido sobre claro */
+    --on-accent:     var(--ink-900);
+    --ok:            var(--green-600);   --ok-bg:   var(--green-100);
+    --err:           var(--red-600);     --err-bg:  var(--red-100);
+    --info:          var(--blue-600);    --info-bg: var(--blue-100);
+    --warn:          var(--amber-700);   --warn-bg: var(--amber-100);
+    --shadow-1: 0 1px 2px rgb(20 22 27 / 0.06), 0 1px 1px rgb(20 22 27 / 0.04);
+    --shadow-2: 0 10px 30px -10px rgb(20 22 27 / 0.25);
+    --overlay:  rgb(14 16 20 / 0.55);
+
+    /* Marca de la empresa (la app los sobreescribe tras validarlos) */
+    --brand:          var(--ink-900);
+    --brand-contrast: #ffffff;
+  }
+
+  /* ---- Tema oscuro: automático salvo que se fuerce el claro ---- */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:          #0f1115;
+      --surface:     #171a21;
+      --surface-2:   #1f232c;
+      --surface-inv: #edeef1;
+      --text:        #edeef1;
+      --text-2:      #c4c9d4;
+      --text-muted:  #a3aaba;
+      --text-inv:    #14161b;
+      --line:        #2a2f3a;
+      --line-strong: #6f7686;
+      --focus:       #8ab4ff;
+      --accent:      #f5b04a;
+      --accent-hover:#f7c46b;
+      --accent-tint: #2c2210;
+      --accent-ink:  #f5b04a;
+      --on-accent:   #14161b;
+      --ok: #5fd39a;  --ok-bg:   #12281d;
+      --err:#ff8a80;  --err-bg:  #2e1614;
+      --info:#8ab4ff; --info-bg: #14203a;
+      --warn:#f5b04a; --warn-bg: #2c2210;
+      --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
+      --shadow-2: 0 14px 40px -12px rgb(0 0 0 / 0.7);
+      --overlay:  rgb(0 0 0 / 0.65);
+      --brand:          #edeef1;
+      --brand-contrast: #14161b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:          #0f1115;
+    --surface:     #171a21;
+    --surface-2:   #1f232c;
+    --surface-inv: #edeef1;
+    --text:        #edeef1;
+    --text-2:      #c4c9d4;
+    --text-muted:  #a3aaba;
+    --text-inv:    #14161b;
+    --line:        #2a2f3a;
+    --line-strong: #6f7686;
+    --focus:       #8ab4ff;
+    --accent:      #f5b04a;
+    --accent-hover:#f7c46b;
+    --accent-tint: #2c2210;
+    --accent-ink:  #f5b04a;
+    --on-accent:   #14161b;
+    --ok: #5fd39a;  --ok-bg:   #12281d;
+    --err:#ff8a80;  --err-bg:  #2e1614;
+    --info:#8ab4ff; --info-bg: #14203a;
+    --warn:#f5b04a; --warn-bg: #2c2210;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
+    --shadow-2: 0 14px 40px -12px rgb(0 0 0 / 0.7);
+    --overlay:  rgb(0 0 0 / 0.65);
+    --brand:          #edeef1;
+    --brand-contrast: #14161b;
+  }
+}
